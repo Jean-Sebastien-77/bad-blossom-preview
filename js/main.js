@@ -242,10 +242,11 @@ void main(){
     const quoteWords = quote ? splitWords($('[data-scrub]', quote)) : [];
     const punch = $('.punch');
     const punchStage = $('.punch__stage');
+    const hline = $('.hline__text');
     const parallax = $$('[data-parallax]');
     const nav = $('[data-nav]');
 
-    const s = { hero: 0, quote: 0, punch: 0 };
+    const s = { hero: 0, quote: 0, punch: 0, hline: 0 };
     let vw = window.innerWidth, vh = window.innerHeight, lastY = window.scrollY, lit = -1;
 
     const pinP = (el) => {
@@ -346,6 +347,15 @@ void main(){
         punchStage.style.setProperty('--d', easeOut(map(p, 0.42, 0.86)).toFixed(4));
       }
 
+      // Grande phrase : les lignes glissent en sens opposés pendant la traversée de l'écran
+      if (hline && !reduce) {
+        const r = hline.getBoundingClientRect();
+        if (r.bottom > -vh && r.top < vh * 2) {
+          s.hline = lerp(s.hline, clamp((vh - r.top) / (vh + r.height)) * 2 - 1, k);
+          hline.style.setProperty('--hx', s.hline.toFixed(4));
+        }
+      }
+
       // Parallaxe des visuels
       if (!reduce) {
         parallax.forEach((el) => {
@@ -370,7 +380,7 @@ void main(){
 
   /* ───────── Apparitions ───────── */
   function initReveal() {
-    const items = $$('[data-reveal], .team__name, .prod__title, .dev__title, .contact__title');
+    const items = $$('[data-reveal], .hline__text, .team__name, .prod__title, .dev__title, .contact__title');
     if (!('IntersectionObserver' in window)) { items.forEach((el) => el.classList.add('is-in')); return; }
     const io = new IntersectionObserver((entries) => {
       entries.forEach((e) => {
