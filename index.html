@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Aperçu de travail : balise à retirer à la mise en ligne définitive -->
+<meta name="robots" content="noindex, nofollow">
+<title>Bad Blossom Productions. True stories worth the trouble.</title>
+<meta name="description" content="Bad Blossom makes documentaries. And a bit of mischief. True stories worth the trouble, from Paris, Rome, Zurich and London.">
+<meta name="theme-color" content="#000000">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Bad Blossom Productions">
+<meta property="og:description" content="True stories worth the trouble.">
+<meta property="og:image" content="assets/img/og-bad-blossom.jpg">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/img/favicon-64.png">
+<link rel="apple-touch-icon" href="assets/img/favicon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@0;1&family=League+Spartan:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/img/rose-burst-fuchsia.webp" media="(min-aspect-ratio: 1/1)">
+<link rel="stylesheet" href="css/style.css?v=5">
+</head>
+<body class="is-loading">
+
+<a class="skip" href="#about">Skip to content</a>
+
+<!-- Ident d'ouverture : le logo animé fourni, sur noir -->
+<div class="loader" aria-hidden="true">
+  <img class="loader__still" src="assets/img/bad-blossom-logo-fuchsia.svg" alt="">
+  <video class="loader__video" src="assets/video/bad-blossom-ident.mp4" muted playsinline preload="auto"></video>
+</div>
+
+<div class="grain" aria-hidden="true"></div>
+<div class="cursor" aria-hidden="true"><span class="cursor__label"></span></div>
+
+<header class="nav" data-nav>
+  <a class="nav__logo" href="#top" aria-label="Bad Blossom Productions, back to top">
+    <img src="assets/img/bad-blossom-logo-fuchsia.svg" width="1478" height="804" alt="">
+  </a>
+  <nav class="nav__links" aria-label="Main">
+    <a href="#about">About</a>
+    <a href="#executive-producer">Executive Producer</a>
+    <a href="#production">Production</a>
+    <a href="#development">Development</a>
+    <a href="#contact">Contact us</a>
+  </nav>
+  <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu">
+    <span class="nav__toggle-open">Menu</span><span class="nav__toggle-close">Close</span>
+  </button>
+</header>
+
+<div class="menu" id="menu" aria-hidden="true">
+  <nav class="menu__links" aria-label="Menu">
+    <a href="#about"><span>01</span>About</a>
+    <a href="#executive-producer"><span>02</span>Executive Producer</a>
+    <a href="#production"><span>03</span>Production</a>
+    <a href="#development"><span>04</span>Development</a>
+    <a href="#contact"><span>05</span>Contact us</a>
+  </nav>
+  <p class="menu__foot">Paris · Rome · Zurich · London</p>
+</div>
+
+<main id="top">
+
+  <!-- ───────────── HERO ───────────── -->
+  <section class="hero" aria-label="Bad Blossom Productions">
+    <div class="hero__stage">
+      <picture class="hero__fallback">
+        <source media="(max-aspect-ratio: 1/1)" srcset="assets/img/rose-burst-portrait.webp" type="image/webp">
+        <source srcset="assets/img/rose-burst-fuchsia.webp" type="image/webp">
+        <img src="assets/img/rose-burst-fuchsia.jpg" alt="" width="1672" height="941">
+      </picture>
+      <canvas class="hero__gl" aria-hidden="true"></canvas>
+      <div class="hero__petals" aria-hidden="true">
+        <div class="petal" data-depth="0.5" data-rot="-20" style="--x:7%;--y:13%;--s:6.5vmax;--b:0px;--o:1"><img src="assets/img/petal-02.webp" alt=""></div>
+        <div class="petal" data-depth="0.4" data-rot="40" style="--x:37%;--y:7%;--s:4.6vmax;--b:0px;--o:0.9"><img src="assets/img/petal-09.webp" alt=""></div>
+        <div class="petal" data-depth="1.3" data-rot="25" style="--x:84%;--y:3%;--s:13vmax;--b:5px;--o:1"><img src="assets/img/petal-03.webp" alt=""></div>
+        <div class="petal" data-depth="1.6" data-rot="-35" style="--x:89%;--y:64%;--s:17vmax;--b:8px;--o:1"><img src="assets/img/petal-06.webp" alt=""></div>
+        <div class="petal" data-depth="0.75" data-rot="100" style="--x:50%;--y:58%;--s:6vmax;--b:0px;--o:1"><img src="assets/img/petal-07.webp" alt=""></div>
+        <div class="petal" data-depth="0.35" data-rot="-70" style="--x:23%;--y:29%;--s:3.8vmax;--b:0px;--o:0.85"><img src="assets/img/petal-12.webp" alt=""></div>
+        <div class="petal" data-depth="1.1" data-rot="15" style="--x:59%;--y:84%;--s:9vmax;--b:3px;--o:1"><img src="assets/img/petal-10.webp" alt=""></div>
+        <div class="petal" data-depth="1.4" data-rot="60" style="--x:-4%;--y:50%;--s:11vmax;--b:6px;--o:1"><img src="assets/img/petal-01.webp" alt=""></div>
+      </div>
+      <div class="hero__content">
+        <h1 class="hero__title">
+          <span class="line"><span>True stories</span></span>
+          <span class="line"><span>worth the</span></span>
+          <span class="line"><span class="hot">trouble.</span></span>
+        </h1>
+        <div class="hero__foot">
+          <p class="hero__meta">Bad Blossom makes documentaries.<br>And a bit of mischief.</p>
+          <a class="hero__scroll" href="#about" aria-label="Scroll to About"><span>Scroll</span><i></i></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────── ABOUT ───────────── -->
+  <section class="about" id="about" data-section>
+    <div class="quote" data-pin>
+      <div class="quote__stage">
+        <p class="label"><span>01</span>About Bad Blossom</p>
+        <p class="quote__lead">Mae West had it right:</p>
+        <blockquote class="quote__text" data-scrub>“When I’m good, I’m very good. But when I’m bad, I’m better.”</blockquote>
+      </div>
+    </div>
+
+    <div class="punch" data-pin>
+      <div class="punch__stage">
+        <h2 class="punch__text" aria-label="We’re the bad.">
+          <span class="punch__mask" aria-hidden="true"><span class="punch__l1">We’re</span></span>
+          <span class="punch__mask" aria-hidden="true"><span class="punch__l2">the</span></span>
+          <span class="punch__l3" aria-hidden="true">bad.</span>
+        </h2>
+        <div class="punch__glove" aria-hidden="true">
+          <picture>
+            <source srcset="assets/img/glove-tulip.webp" type="image/webp">
+            <img src="assets/img/glove-tulip.jpg" alt="" width="1024" height="1536" loading="lazy">
+          </picture>
+        </div>
+      </div>
+    </div>
+
+    <div class="manifesto">
+      <p class="manifesto__big" data-reveal>Bad Blossom makes documentaries. And a bit of mischief. Whatever the story needs.</p>
+      <div class="manifesto__cols">
+        <p data-reveal>We’re drawn to those everyone else finds too odd, too thorny, or too much hassle.</p>
+        <p data-reveal style="--i:1">We’re empathetic when it’s earned. We climb on the soapbox when it’s not.</p>
+      </div>
+    </div>
+
+    <div class="hline">
+      <p class="hline__text" data-reveal>For the <em>incurably curious</em>, the <em>gleefully ballsy</em>, and anyone allergic to a <em>boring</em> true story.</p>
+    </div>
+
+    <div class="manifesto manifesto--end">
+      <div class="manifesto__cols">
+        <p data-reveal>We’re obsessive about facts, rude about conventional wisdom, and constitutionally incapable of “good enough.”</p>
+        <p data-reveal style="--i:1">We’d rather get in the ring than let a lazy production out the door.</p>
+      </div>
+      <p class="verdict" data-reveal>We’re not interested in <span class="verdict__good">‘good’</span>, we want <span class="hot">excellence</span> every time.</p>
+    </div>
+  </section>
+
+  <!-- ───────────── EXECUTIVE PRODUCER ───────────── -->
+  <section class="team" id="executive-producer" data-section data-theme="paper">
+    <div class="team__grid">
+      <div class="team__side">
+        <p class="label"><span>02</span>Executive Producer</p>
+        <h2 class="team__name"><span class="line"><span>Bettina</span></span><span class="line"><span>Hatami</span></span></h2>
+        <p class="team__mail" title="Address to be confirmed">bettina@badblossom<span class="redact redact--inline" aria-label="domain to be confirmed"></span></p>
+        <ul class="team__tags">
+          <li>peripatetic storyteller</li>
+          <li>co-production whisperer</li>
+          <li>occasional collector of small gold statues</li>
+        </ul>
+      </div>
+      <div class="team__body">
+        <p class="team__lead" data-reveal>Bettina is a documentary producer who has spent a career convincing serious broadcasters to fund slightly mad ideas, and then making them good enough that they’re glad they did.</p>
+        <p data-reveal>She knows airport lounges better than most of her own neighbourhoods and spends a lot of time translating a good story across borders, time zones and three or four co-production agreements at once. Arte, Channel 4, ZDF and others keep picking up the phone, which she takes as a good sign. She came up through news and current affairs, did a stint as a Commissioning Editor at Discovery Channel Europe, and has produced and exec produced with companies across the UK, France, the USA, Germany and Italy. She is based in Rome for the dolce vita and the weather. She keeps meaning to go outside, but damn, those deadlines.</p>
+        <p data-reveal>For her, the finished film is the easy bit. The months and years of development, financing and three-way co-production that get it made: that’s the real job. She takes on projects about the people history forgot to credit and the ones that need another look, the quirky and provocative, and the odd corners of the world most people walk past. Danish by origin, which mostly means she’ll tell you if the idea isn’t working.</p>
+
+        <div class="accolades" data-reveal>
+          <p class="accolades__title">The accolades</p>
+          <ul>
+            <li><strong>National Emmy</strong><span>Best History Long Form</span></li>
+            <li><strong>Press Guild Award</strong><span></span></li>
+            <li><strong>Broadcast Award</strong><span></span></li>
+            <li><strong>New York Festivals Medals</strong><span>Several, four of them Gold</span></li>
+          </ul>
+          <p class="accolades__wink">She wouldn’t turn up her nose at a few more gold trinkets.</p>
+        </div>
+
+        <button class="btn btn--ink" type="button" data-open-credits data-cursor="Open">
+          <span>See the credits</span><i aria-hidden="true">22 titles</i>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────── PRODUCTION ───────────── -->
+  <section class="prod" id="production" data-section>
+    <div class="prod__head">
+      <p class="label"><span>03</span>Production</p>
+      <p class="prod__status"><i></i>In production</p>
+    </div>
+    <div class="prod__grid">
+      <h2 class="prod__title"><span class="line"><span>Fleming’s</span></span><span class="line"><span>Ghosts</span></span></h2>
+      <figure class="prod__frame" data-reveal data-parallax>
+        <picture>
+          <source srcset="assets/img/ian-fleming-portrait.webp" type="image/webp">
+          <img src="assets/img/ian-fleming-portrait.jpg" alt="Black and white portrait of Ian Fleming holding a cigarette holder, smoke curling in front of his face" width="1500" height="1662" loading="lazy">
+        </picture>
+      </figure>
+      <div class="prod__text">
+        <p class="prod__network">A film for <strong>Arte</strong></p>
+        <p class="prod__lead" data-reveal>For over 70 years, James Bond has been the ultimate fantasy of masculine control: fearless, seductive, always in command. His creator was none of these things.</p>
+        <p data-reveal>Behind the world’s most famous spy stood a man haunted by loss, rejection and regret. Through the seven women who shaped Ian Fleming, and the wounds he turned into fiction, the film reveals how James Bond was born not of espionage alone, but of a lifetime spent searching for love and approval, and never quite holding it.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────── DEVELOPMENT ───────────── -->
+  <section class="dev" id="development" data-section>
+    <div class="dev__ink" aria-hidden="true" data-parallax>
+      <picture>
+        <source srcset="assets/img/ink-bloom.webp" type="image/webp">
+        <img src="assets/img/ink-bloom.jpg" alt="" width="1536" height="1024" loading="lazy">
+      </picture>
+    </div>
+    <div class="dev__inner">
+      <p class="label"><span>04</span>In development</p>
+      <h2 class="dev__title"><span class="line"><span>What’s in it?</span></span><span class="line"><span class="hot">Buy us dinner.</span></span></h2>
+      <p class="dev__lead" data-reveal>Documentary series and <span class="nw">one-offs</span>, podcasts and web series. Plenty cooking, titles off the page until the ink’s dry.</p>
+      <a class="btn" href="#contact"><span>Buy us dinner</span><i aria-hidden="true">→</i></a>
+    </div>
+  </section>
+
+  <!-- ───────────── CONTACT ───────────── -->
+  <section class="contact" id="contact" data-section>
+    <div class="contact__tulip" aria-hidden="true" data-parallax>
+      <picture>
+        <source srcset="assets/img/tulip-down.webp" type="image/webp">
+        <img src="assets/img/tulip-down.jpg" alt="" width="1536" height="1024" loading="lazy">
+      </picture>
+    </div>
+    <div class="contact__inner">
+      <p class="label"><span>05</span>Contact us</p>
+      <h2 class="contact__title"><span class="line"><span>Got a true story</span></span><span class="line"><span>worth the <em class="hot">trouble?</em></span></span></h2>
+      <p class="contact__mail" title="Address to be confirmed">info@badblossom<span class="redact redact--inline" aria-label="domain to be confirmed"></span></p>
+      <ul class="cities">
+        <li data-tz="Europe/Paris"><span class="cities__name">Paris</span><time></time></li>
+        <li data-tz="Europe/Rome"><span class="cities__name">Rome</span><time></time></li>
+        <li data-tz="Europe/Zurich"><span class="cities__name">Zurich</span><time></time></li>
+        <li data-tz="Europe/London"><span class="cities__name">London</span><time></time></li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <img class="foot__logo" src="assets/img/bad-blossom-logo.svg" width="1478" height="804" alt="Bad Blossom Productions">
+  <div class="foot__row">
+    <p>© <span data-year></span> Bad Blossom Productions</p>
+    <p>True stories worth the trouble.</p>
+    <a href="#top">Back to top ↑</a>
+  </div>
+</footer>
+
+<!-- ───────────── CREDITS ───────────── -->
+<dialog class="credits" id="credits" aria-labelledby="credits-title">
+  <div class="credits__bar">
+    <p class="label"><span>02</span>Bettina Hatami</p>
+    <button class="credits__close" type="button" data-close-credits>Close</button>
+  </div>
+  <div class="credits__scroll">
+    <h2 class="credits__title" id="credits-title">Credits</h2>
+
+    <section class="credits__group">
+      <h3>As Producer / Executive Producer</h3>
+      <ol class="rows">
+        <li><span class="rows__t">The Disappearance of Miss Scott</span><span class="rows__c">PBS American Masters</span><span class="rows__d">NYF Grand Prize, three Golds and a Silver; nominated for the Emmy for Outstanding Historical Documentary and a Gracie Award.</span><span class="rows__f">1 × 90′</span></li>
+        <li><span class="rows__t">Behind the Altar</span><span class="rows__c">Arte, SVT, NRK, VRT, History Channel</span><span class="rows__d">The fourth film in the Vatican series. With John Dickie.</span><span class="rows__f">1 × 90′</span></li>
+        <li><span class="rows__t">The Cross and the Gun</span><span class="rows__c">Arte, SVT, VRT, History Channel</span><span class="rows__d">With John Dickie.</span><span class="rows__f">1 × 90′</span></li>
+        <li><span class="rows__t">Eating History</span><span class="rows__c">History Channel, SBS, Viasat, Autentic</span><span class="rows__d">The history of Italy told through its food, with John Dickie.</span><span class="rows__f">6 × 52′</span></li>
+        <li><span class="rows__t">Holy Money</span><span class="rows__c">Arte, Al Jazeera America, CBC and others</span><span class="rows__d">With John Dickie. Prix Europa nomination.</span><span class="rows__f">1 × 52′</span></li>
+        <li><span class="rows__t">The Pope and I</span><span class="rows__c">La7, Arte, SRC</span><span class="rows__d">Instant doc. With Gianluigi Nuzzi.</span><span class="rows__f">1 × 90′</span></li>
+        <li><span class="rows__t">Inside Costa Concordia: Voices of Disaster</span><span class="rows__c">National Geographic</span><span class="rows__d">Instant doc.</span><span class="rows__f">1 × 90′</span></li>
+        <li><span class="rows__t">Caravaggio Revealed</span><span class="rows__c">National Geographic</span><span class="rows__d"></span><span class="rows__f">1 × 52′</span></li>
+        <li><span class="rows__t">Caravaggio: A Master’s Secrets</span><span class="rows__c">Sky Arts</span><span class="rows__d"></span><span class="rows__f">1 × 52′</span></li>
+        <li><span class="rows__t">Artemisia Undaunted</span><span class="rows__c">Sky Arts</span><span class="rows__d"></span><span class="rows__f">1 × 52′</span></li>
+        <li><span class="rows__t">Anatomy of a Disaster</span><span class="rows__c">Discovery</span><span class="rows__d">On the 2004 Asian Tsunami.</span><span class="rows__f"></span></li>
+        <li><span class="rows__t">The Red Queen (La Reina Roja)</span><span class="rows__c">Discovery Latin America</span><span class="rows__d">Archaeological drama-documentary.</span><span class="rows__f">1 × 50′</span></li>
+        <li><span class="rows__t">Manuela, Bolívar’s Passion</span><span class="rows__c">Discovery Latin America</span><span class="rows__d">Gold Medal, New York Festivals.</span><span class="rows__f">1 × 52′</span></li>
+        <li><span class="rows__t">Jorge Luis Borges: The Mirror Man</span><span class="rows__c">France 3, Discovery Latin America</span><span class="rows__d">Bronze Medal, New York Festivals.</span><span class="rows__f">1 × 52′</span></li>
+        <li><span class="rows__t">DH Lawrence: John Thomas and Lady Jane</span><span class="rows__c">France TV</span><span class="rows__d"></span><span class="rows__f">1 × 52′</span></li>
+        <li><span class="rows__t">Israel and Palestine: A Land Twice Promised</span><span class="rows__c">France TV</span><span class="rows__d">Nominated for a French Emmy.</span><span class="rows__f">3 × 52′</span></li>
+      </ol>
+    </section>
+
+    <section class="credits__group">
+      <h3>As History Commissioning Editor, Discovery Channel Europe</h3>
+      <p class="credits__note">Responsible for 70+ hours of programming and a £9m budget. Selected commissions:</p>
+      <ol class="rows">
+        <li><span class="rows__t">Reporters at War (Dying to Tell the Story)</span><span class="rows__c"></span><span class="rows__d">US Emmy, Best History Long Form.</span><span class="rows__f">4 × 52′</span></li>
+        <li><span class="rows__t">Age of Terror</span><span class="rows__c"></span><span class="rows__d">Broadcast Award. Nominated for the IDA.</span><span class="rows__f">4 × 52′</span></li>
+        <li><span class="rows__t">Warrior Women</span><span class="rows__c"></span><span class="rows__d">With Lucy Lawless.</span><span class="rows__f">6 × 52′</span></li>
+        <li><span class="rows__t">Mongrel Nation</span><span class="rows__c"></span><span class="rows__d">With Eddie Izzard.</span><span class="rows__f">3 × 52′</span></li>
+        <li><span class="rows__t">The Trial of Jack the Ripper</span><span class="rows__c"></span><span class="rows__d"></span><span class="rows__f">1 × 75′</span></li>
+        <li><span class="rows__t">Fall of the Iron Lady</span><span class="rows__c"></span><span class="rows__d"></span><span class="rows__f">1 × 52′</span></li>
+      </ol>
+      <p class="credits__note">...among others, including Altered Statesmen, Massacre in Madrid and Intelligence Failures.</p>
+    </section>
+  </div>
+</dialog>
+
+<script src="js/main.js?v=5" defer></script>
+</body>
+</html>
