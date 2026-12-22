@@ -285,6 +285,12 @@ body.is-ready .hero__foot{opacity:1}
 .team__tags li{padding:.7rem 0;border-bottom:1px solid var(--ink-line);font-size:1.05rem;display:flex;gap:.8rem;align-items:baseline}
 .team__tags li::before{content:"";flex:none;width:.5rem;height:.5rem;border-radius:50%;background:var(--fuchsia);transform:translateY(-.08em)}
 .team__body{padding-top:clamp(0rem,3.4vw,3.2rem)}
+/* Portrait : noir et blanc comme le reste du site, la couleur revient au survol */
+.team__portrait{margin:0 0 clamp(1.8rem,3.4vw,3.2rem);max-width:38rem;aspect-ratio:1280/766;overflow:hidden;background:var(--ink)}
+.team__portrait picture{display:block;width:100%;height:100%}
+.team__portrait img{width:100%;height:100%;object-fit:cover;object-position:82% 40%;filter:grayscale(1) contrast(1.06);transition:filter .7s var(--ease)}
+@media (hover:hover){.team__portrait:hover img{filter:none}}
+@media (max-width:600px){.team__portrait{aspect-ratio:4/5}}
 .team__body p{font-size:clamp(1.12rem,1.35vw,1.3rem);line-height:1.55;max-width:38rem}
 .team__body p+p{margin-top:1.3rem}
 .team__body .team__lead{font-family:var(--f-serif);font-size:clamp(1.7rem,2.9vw,2.9rem);line-height:1.08;letter-spacing:-.01em;max-width:21ch;margin-bottom:clamp(1.6rem,3vw,2.6rem);text-wrap:balance}
@@ -457,6 +463,7 @@ body.is-ready .hero__foot{opacity:1}
   .nav__toggle{display:inline-flex;align-items:center}
   .team__grid{grid-template-columns:1fr}
   .team__side{position:static}
+  .team__portrait{max-width:none}
   .prod__title{grid-column:1/-1;grid-row:1}
   .prod__frame{grid-column:3/13;grid-row:2;margin-top:-12vw}
   .prod__text{grid-column:1/-1;grid-row:3}
