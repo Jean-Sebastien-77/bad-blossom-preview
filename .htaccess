@@ -1,0 +1,6 @@
+# Bad Blossom : tout visiteur arrivé en http est renvoyé vers https.
+# Redirection temporaire (302) le temps de la validation ; à passer en 301
+# quand le site sera ouvert au référencement.
+RewriteEngine On
+RewriteCond %{SERVER_PORT} !=443
+RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [R=302,L]
