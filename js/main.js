@@ -119,7 +119,9 @@ void main(){
   function initGL() {
     const canvas = $('.hero__gl');
     if (!canvas || reduce) return null;
-    const gl = canvas.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'high-performance' });
+    // Sans accélération graphique, le navigateur calculerait la rose par logiciel et la page se figerait :
+    // dans ce cas le contexte est refusé et l'image fixe reste en place.
+    const gl = canvas.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'high-performance', failIfMajorPerformanceCaveat: true });
     if (!gl) return null;
 
     const sh = (type, src) => {
@@ -185,7 +187,7 @@ void main(){
         const img = new Image();
         img.decoding = 'async';
         img.onload = () => {
-          if (st.mode !== mode) return;
+          if (st.mode !== mode || st.off) return;
           gl.bindTexture(gl.TEXTURE_2D, tex);
           gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
           gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, img);
@@ -217,7 +219,15 @@ void main(){
       gl.uniform1f(U.uHover, hover);
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     }
-    return { render, state: st };
+    // Rend la main à l'image fixe (appareil trop lent pour tenir l'animation)
+    function off() {
+      st.ready = false; st.off = true;
+      body.classList.remove('gl-on');
+      window.removeEventListener('resize', load);
+      const lose = gl.getExtension('WEBGL_lose_context');
+      if (lose) lose.loseContext();
+    }
+    return { render, off, state: st };
   }
 
   /* ───────── Texte : mots allumés au défilement ───────── */
@@ -304,6 +314,10 @@ void main(){
     window.addEventListener('scroll', navState, { passive: true });
     navState();
 
+    // Garde-fou du fond animé : sur les six premières séries de 30 images, si 20 arrivent
+    // à plus de 50 ms d'écart, l'appareil ne suit pas et l'image fixe prend le relais.
+    let glPrev = 0, glCount = 0, glSlow = 0, glSeries = 0;
+
     function frame(now) {
       const t = now / 1000;
       const k = reduce ? 1 : 0.11;
@@ -319,7 +333,17 @@ void main(){
       if (heroRect.bottom > -40) {
         const burst = easeInOut(map(s.hero, 0.04, 0.92));
         const intro = introStart ? easeOut(map((now - introStart) / 2600, 0, 1)) : 0;
-        if (gl) gl.render(t, burst, intro, mouse.seen ? 1 - burst : 0);
+        if (gl && gl.state.ready) {
+          gl.render(t, burst, intro, mouse.seen ? 1 - burst : 0);
+          if (glSeries < 6 && body.classList.contains('is-done')) {
+            if (glPrev && now - glPrev > 50) glSlow++;
+            glPrev = now;
+            if (++glCount === 30) {
+              if (glSlow >= 20) gl.off();
+              glCount = 0; glSlow = 0; glSeries++;
+            }
+          }
+        }
         if (!reduce) {
           const out = map(s.hero, 0.08, 0.6);
           heroLines.forEach((l, i) => {
