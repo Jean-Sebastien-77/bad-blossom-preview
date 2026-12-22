@@ -30,24 +30,34 @@
       body.classList.remove('is-loading');
       body.classList.add('is-ready');
       introStart = performance.now();
-      setTimeout(() => body.classList.add('is-done'), 1300);
+      setTimeout(() => body.classList.add('is-done'), 1100);
     };
     let seen = false;
     try { seen = sessionStorage.getItem('bb-ident') === '1'; sessionStorage.setItem('bb-ident', '1'); } catch (e) { /* stockage indisponible */ }
 
-    if (reduce || seen || !video) {
+    // Script arrivé tard = connexion lente : on ne fait pas attendre la vidéo en plus
+    const late = performance.now() > 2000;
+    if (reduce || seen || !video || late) {
       loader.classList.add('is-still');
-      setTimeout(finish, seen ? 450 : 900);
+      setTimeout(finish, seen ? 450 : late ? 600 : 900);
       return;
     }
-    const END = 3.05; // le logo est complet à 2,8 s dans le fichier fourni
-    video.playbackRate = 1.15;
+    const still = () => { loader.classList.remove('is-video'); loader.classList.add('is-still'); setTimeout(finish, 700); };
+    let playing = false;
+    loader.classList.add('is-video');
+    video.src = video.dataset.src;
+    const END = 2.9; // le logo est complet à 2,8 s dans le fichier fourni
+    video.defaultPlaybackRate = 1.5;
+    video.playbackRate = 1.5;
+    video.addEventListener('playing', () => { playing = true; });
     video.addEventListener('timeupdate', () => { if (video.currentTime >= END) finish(); });
     video.addEventListener('ended', finish);
-    video.addEventListener('error', () => { loader.classList.add('is-still'); setTimeout(finish, 1200); });
+    video.addEventListener('error', still);
     const p = video.play();
-    if (p && p.catch) p.catch(() => { loader.classList.add('is-still'); setTimeout(finish, 1200); });
-    setTimeout(finish, 5200);
+    if (p && p.catch) p.catch(still);
+    // La vidéo ne démarre pas assez vite : logo fixe, puis le site
+    setTimeout(() => { if (!playing) still(); }, 1800);
+    setTimeout(finish, 4500);
   }
 
   /* ───────── Rose en WebGL ───────── */
